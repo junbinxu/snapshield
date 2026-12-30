@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapShield Image Studio — Paste / Upload Redact &amp; Annotate</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+    }
+    * { box-sizing: border-box; user-select: none; }
+    body {
+      margin: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.22), transparent 50%), var(--bg);
+      color: var(--text);
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 20px; background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .toolbar-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding: 9px 20px; background: rgba(15, 23, 42, 0.86); border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .btn-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.08); color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px;
+      padding: 6px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; font-family: inherit; transition: 0.12s ease;
+    }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+    .pill-btn.active { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.48); }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border: 0;
+      border-radius: 9px; padding: 8px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4); font-family: inherit;
+    }
+    .btn-primary.copied { background: linear-gradient(135deg, #059669, #10b981); }
+    .swatches { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch {
+      width: 17px; height: 17px; border-radius: 50%; cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.28); padding: 0;
+    }
+    .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px #6366f1; transform: scale(1.1); }
+    .divider { width: 1px; height: 18px; background: rgba(255,255,255,0.14); margin: 0 3px; }
+
+    .notice-banner {
+      display: none; padding: 7px 20px; background: rgba(245, 158, 11, 0.14);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.3); color: #fde68a; font-size: 12.5px; text-align: center;
+    }
+    .stage {
+      flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 18px 24px; overflow: auto; position: relative;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 18px 18px;
+    }
+    .drop-empty {
+      max-width: 540px; width: 100%; text-align: center; padding: 44px 28px;
+      background: rgba(15, 23, 42, 0.88); border: 2px dashed rgba(129, 140, 248, 0.45);
+      border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .drop-empty.dragover { border-color: #38bdf8; background: rgba(30, 41, 59, 0.95); }
+    .canvas-wrap { position: relative; display: none; line-height: 0; }
+    #wbCanvas {
+      max-width: min(1160px, 92vw); max-height: calc(100vh - 185px);
+      width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 54px rgba(0,0,0,0.55); cursor: crosshair;
+    }
+    #wbDragBox {
+      position: fixed; border: 2px dashed #fbbf24; background: rgba(245, 158, 11, 0.18);
+      border-radius: 5px; pointer-events: none; display: none; z-index: 50;
+    }
+    .inline-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 20px; background: #172554; border-top: 1px solid rgba(96,165,250,0.35); font-size: 12px;
+    }
+    .text-input {
+      background: #0b1120; color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 7px; padding: 5px 10px; font-size: 12.5px; font-family: inherit; user-select: text;
+    }
+    .sponsor-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 20px; background: rgba(9, 13, 22, 0.96); border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <img src="./icon128.png" alt="SnapShield" />
+      <span id="wbTitle">SnapShield Local Image Studio</span>
+      <span id="wbBadge" style="font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);">0 Bytes Uploaded</span>
+    </div>
+    <div class="btn-group">
+      <input id="fileInput" type="file" accept="image/*" hidden />
+      <button class="pill-btn" id="uploadBtn">📂 导入图片 / Open Image</button>
+      <button class="pill-btn" id="sampleBtn">🧪 加载示例图 / Try Sample</button>
+      <select class="pill-btn" id="wbLangSelect" aria-label="UI Language" style="background:rgba(15,23,42,0.95);">
+        <option value="auto">🌐 Auto (Browser)</option>
+        <option value="zh">🌐 简体中文</option>
+        <option value="en">🌐 English</option>
+      </select>
+      <button class="pill-btn" id="optionsLinkBtn">⚙️ 设置 / Settings</button>
+    </div>
+  </div>
+
+  <div id="restrictedBanner" class="notice-banner"></div>
+
+  <div class="toolbar-row">
+    <div class="btn-group">
+      <button class="pill-btn active" data-tool="blur" id="tBlur">🛡️ 打码</button>
+      <button class="pill-btn" data-tool="rect" id="tRect">⬜ 框注</button>
+      <button class="pill-btn" data-tool="arrow" id="tArrow">↗ 箭头</button>
+      <button class="pill-btn" data-tool="step" id="tStep">① 序号</button>
+      <button class="pill-btn" data-tool="highlight" id="tMark">🖍️ 荧光</button>
+      <button class="pill-btn" data-tool="text" id="tText">T 文字</button>
+      <div class="divider"></div>
+      <div class="swatches" id="annotColors">
+        <button class="swatch active" data-color="#ef4444" style="background:#ef4444;"></button>
+        <button class="swatch" data-color="#f59e0b" style="background:#f59e0b;"></button>
+        <button class="swatch" data-color="#10b981" style="background:#10b981;"></button>
+        <button class="swatch" data-color="#3b82f6" style="background:#3b82f6;"></button>
+      </div>
+      <button class="pill-btn" id="undoBtn">↩ 撤销</button>
+      <div id="textBar" style="display:none;align-items:center;gap:5px;">
+        <input id="textAnnotIn" class="text-input" type="text" placeholder="输入文字回车..." style="width:180px;" />
+        <button class="pill-btn active" id="textAddBtn">添加</button>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <div class="swatches" id="themeSwatches"></div>
+      <button class="pill-btn active" id="rawBtn">🌈 美化壳 ✓</button>
+      <button class="pill-btn active" id="macBtn">🍎 顶栏</button>
+      <div class="divider"></div>
+      <button class="pill-btn" id="saveBtn">⬇ 下载 PNG</button>
+      <button class="btn-primary" id="copyBtn">📋 复制图片</button>
+    </div>
+  </div>
+
+  <div class="stage" id="dropStage">
+    <div class="drop-empty" id="emptyBox">
+      <div style="font-size:38px;margin-bottom:10px;">🖼️</div>
+      <h2 id="emptyTitle" style="margin:0 0 8px;font-size:20px;">直接按 Cmd+V / Ctrl+V 粘贴截图，或拖拽图片到此</h2>
+      <p id="emptySub" style="margin:0 0 20px;font-size:13.5px;color:#94a3b8;line-height:1.6;">
+        专为桌面软件截图、IDE 终端、PDF、Canvas 图表及浏览器受限页设计。<br/>
+        100% 本机内存处理：自动识别二维码 + 0-bit 防还原打码 + 红框/箭头/①②③序号标注 + macOS 渐变美化壳。
+      </p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn-primary" id="emptyUploadBtn">📂 选择本地图片</button>
+        <button class="pill-btn" id="emptySampleBtn">🧪 一键体验示例截图</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="wbCanvas"></canvas>
+    </div>
+  </div>
+
+  <div id="wbDragBox"></div>
+
+  <div id="proInlineBar" class="inline-bar">
+    <div style="display:flex;align-items:center;gap:8px;flex:1;">
+      <input id="proKeyIn" class="text-input" type="text" style="width:290px;" placeholder="输入 Pro 激活码 (如 SSPRO-...) 永久去广告与角标" />
+      <button class="btn-primary" id="proActBtn" style="padding:6px 13px;font-size:12px;">激活 Pro</button>
+      <span id="proMsg" style="font-size:12px;color:#93c5fd;"></span>
+    </div>
+    <button class="pill-btn" id="proCloseBtn">✕</button>
+  </div>
+
+  <div id="sponsorBar" class="sponsor-bar"></div>
+
+  <script src="config.js"></script>
+  <script src="workbench.js"></script>
+</body>
+</html>
