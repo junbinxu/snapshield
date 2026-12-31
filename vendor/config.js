@@ -35,7 +35,7 @@
 
   const SNAPSHIELD_CONFIG = {
     BRAND_NAME: 'SnapShield',
-    VERSION: '3.0.0',
+    VERSION: '3.0.1',
     detectBrowserIsZh,
     resolveIsZh,
     nextToggledUiLang,
@@ -46,7 +46,7 @@
     // - 'ads_only' : 100% free with Sponsor/Affiliate slots only (0 payment account required; hides all checkout buttons!)
     MONETIZATION_MODE: 'hybrid',
     ETHICAL_ADS_PUBLISHER: '',      // Optional EthicalAds publisher slug (fetches pure JSON via background.js; 0 remote JS, 0 cookies)
-    REMOTE_SPONSORS_JSON_URL: '',   // Optional self-hosted static HTTPS sponsors.json URL for cloud ad rotation without extension republish
+    REMOTE_SPONSORS_JSON_URL: 'https://snapshield.meixinlabs.com/sponsors.json',   // Cloud-hot-swappable static HTTPS sponsors.json URL (0 extension republish needed!)
 
     // Curated Local Developer & Creator Sponsor / Affiliate Slots (0 network latency, 0 tracking cookies, 100% CWS MV3 compliant)
     // Replace `?utm_source=snapshield` with your affiliate links (`?ref=your_id`) to earn CPA/rev-share from Day 1 with $0 merchant setup!

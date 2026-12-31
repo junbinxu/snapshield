@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026-12-31T11:25:00+08:00",
+  "slots": [
+    {
+      "id": "sp-1password-dev",
+      "accent": "#38bdf8",
+      "titleZh": "1Password Developer — 告别明文 .env 与截图漏 Key",
+      "titleEn": "1Password Developer — Eliminate plaintext .env & leaked SSH/API keys",
+      "ctaZh": "免费试用 ↗",
+      "ctaEn": "Try Free ↗",
+      "url": "https://1password.com/developers?utm_source=snapshield"
+    },
+    {
+      "id": "sp-cloudflare-pages",
+      "accent": "#f59e0b",
+      "titleZh": "Cloudflare Workers & Pages — $0 静态与边缘 AI 应用全球秒级部署",
+      "titleEn": "Cloudflare Workers & Pages — Deploy full-stack & AI apps globally for $0",
+      "ctaZh": "立即部署 ↗",
+      "ctaEn": "Deploy Free ↗",
+      "url": "https://pages.cloudflare.com/?utm_source=snapshield"
+    },
+    {
+      "id": "sp-openrouter-ai",
+      "accent": "#a855f7",
+      "titleZh": "OpenRouter — 一个 API Key 聚合全球主流大模型接口",
+      "titleEn": "OpenRouter — Unified API gateway for top global LLMs",
+      "ctaZh": "获取 Key ↗",
+      "ctaEn": "Get API Key ↗",
+      "url": "https://openrouter.ai/?utm_source=snapshield"
+    },
+    {
+      "id": "sp-creem-mor",
+      "accent": "#10b981",
+      "titleZh": "Creem MoR — 独立开发者全球收款与免后端 License Key 交付",
+      "titleEn": "Creem MoR — Global SaaS & Extension payments + native License Keys",
+      "ctaZh": "了解详情 ↗",
+      "ctaEn": "Explore ↗",
+      "url": "https://www.creem.io/?utm_source=snapshield"
+    }
+  ]
+}
