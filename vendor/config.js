@@ -52,6 +52,24 @@
     // Replace `?utm_source=snapshield` with your affiliate links (`?ref=your_id`) to earn CPA/rev-share from Day 1 with $0 merchant setup!
     SPONSOR_SLOTS: [
       {
+        id: 'sp-self-serve-ad',
+        accent: '#818cf8',
+        titleZh: '📣 正在做出海 SaaS 或开发者工具？直投 SnapShield 原生赞助位 ($99/月)',
+        titleEn: '📣 Building a DevTool or SaaS? Reach security-first founders right here ($99/mo)',
+        ctaZh: '自助投放 ↗',
+        ctaEn: 'Book Slot ↗',
+        url: 'https://www.creem.io/product/prod_59mzCxwiP3zbs6OiMFyfpp'
+      },
+      {
+        id: 'sp-affiliate-30',
+        accent: '#10b981',
+        titleZh: '💰 推荐 SnapShield 赚取 30% 美元分佣（180 天归因 · Creem 自动结算）',
+        titleEn: '💰 Share SnapShield with founders & devs — Earn 30% commission per sale',
+        ctaZh: '加入分销 ↗',
+        ctaEn: 'Earn 30% ↗',
+        url: 'https://affiliates.creem.io/join/snapshield'
+      },
+      {
         id: 'sp-1password-dev',
         accent: '#38bdf8',
         titleZh: '1Password Developer — 告别明文 .env 与截图漏 Key',
@@ -68,24 +86,6 @@
         ctaZh: '立即部署 ↗',
         ctaEn: 'Deploy Free ↗',
         url: 'https://pages.cloudflare.com/?utm_source=snapshield'
-      },
-      {
-        id: 'sp-openrouter-ai',
-        accent: '#a855f7',
-        titleZh: 'OpenRouter — 一个 API Key 聚合 Claude / Gemini / DeepSeek 全系模型',
-        titleEn: 'OpenRouter — Unified API for Claude, Gemini, GPT & DeepSeek',
-        ctaZh: '获取 Key ↗',
-        ctaEn: 'Get API Key ↗',
-        url: 'https://openrouter.ai/?utm_source=snapshield'
-      },
-      {
-        id: 'sp-creem-mor',
-        accent: '#10b981',
-        titleZh: 'Creem MoR — 独立开发者全球收款与免后端 License Key 交付',
-        titleEn: 'Creem MoR — Global SaaS & Extension payments + native License Keys',
-        ctaZh: '了解详情 ↗',
-        ctaEn: 'Explore ↗',
-        url: 'https://www.creem.io/?utm_source=snapshield'
       }
     ],
 
